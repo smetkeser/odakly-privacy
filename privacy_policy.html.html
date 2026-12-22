@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODAKLY — Gizlilik Politikası ve KVKK Aydınlatma Metni</title>
+  <meta name="description" content="Keser Studio tarafından geliştirilen ODAKLY (app.odakly.mobile) mobil uygulamasının resmi Gizlilik Politikası, KVKK Aydınlatma Metni ve Veri Silme bilgileri." />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #21695c;
+      --accent-mid: #1a3656;
+      --accent-dark: #0f1d32;
+      --accent-soft: #e6f4f0;
+      --warn-soft: #fef9ec;
+      --warn-border: #d97706;
+      --border: #e2e8f0;
+      --surface-subtle: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent-mid) 52%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 48px 20px 60px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(79, 209, 184, 0.16);
+      border: 1px solid rgba(79, 209, 184, 0.38);
+      color: #d7fbf3;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .wrap {
+      max-width: 860px;
+      margin: -34px auto 56px;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: 0 16px 40px rgba(15, 29, 50, 0.06);
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      color: #11352f;
+    }
+    .toc {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 26px;
+    }
+    .toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13.5px;
+    }
+    h2 {
+      margin-top: 32px;
+      margin-bottom: 12px;
+      font-size: 19px;
+      font-weight: 750;
+      color: var(--accent-dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      letter-spacing: -0.2px;
+    }
+    h3 {
+      margin-top: 18px;
+      margin-bottom: 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--accent-mid);
+    }
+    p { margin: 8px 0 12px; color: #1e293b; }
+    ul { padding-left: 20px; margin: 8px 0 14px; }
+    li { margin-bottom: 6px; color: #1e293b; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 1px 5px;
+      color: var(--accent-dark);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      color: var(--accent-dark);
+      border-bottom: 1px solid var(--border);
+    }
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+    .pill-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+    .pill-box strong {
+      display: block;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+    .en-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-top: 28px;
+      font-size: 14px;
+    }
+    .en-box h2 {
+      margin-top: 0;
+      font-size: 17px;
+      border-bottom-color: #cbd5e1;
+    }
+    .warn-note {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 13.5px;
+      color: #451a03;
+    }
+    a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .footer {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 38px 16px 50px; }
+      .hero h1 { font-size: 24px; }
+      .card { padding: 20px; border-radius: 18px; }
+      h2 { font-size: 17.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">ODAKLY · Resmi Gizlilik Politikası</div>
+      <h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
+      <div class="hero-meta">
+        <span><strong>Son güncelleme:</strong> 22 Aralık 2026</span>
+        <span><strong>Geliştirici:</strong> Keser Studio</span>
+        <span><strong>Paket Kimliği:</strong> app.odakly.mobile</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <div class="callout">
+        <strong>Özetle:</strong> ODAKLY, öğrencilerin çalışma düzenini ve sınav hazırlığını güvenli şekilde desteklemek için geliştirilmiştir. Kişisel verileriniz <strong>asla satılmaz</strong>; PDF dosyalarınız, çizimleriniz ve Odi asistan sohbetleriniz cihazınızda kalır; konum izni (GPS) istenmez; hesabınızı ve bulut verilerinizi dilediğiniz an uygulama içinden tek adımda kalıcı olarak silebilirsiniz.
+      </div>
+
+      <nav class="toc" aria-label="İçindekiler">
+        <p class="toc-title">Hızlı Geçiş</p>
+        <div class="toc-links">
+          <a href="#kapsam">1. Kapsam</a>
+          <a href="#veriler">2. Toplanan Veriler</a>
+          <a href="#tablo">3. Güvenlik Tablosu</a>
+          <a href="#ucuncu-taraf">4. Üçüncü Taraflar</a>
+          <a href="#moderasyon">5. Moderasyon</a>
+          <a href="#cocuk">6. Çocuk Gizliliği</a>
+          <a href="#aktarim">7. Saklama &amp; Aktarım</a>
+          <a href="#hesap-silme">8. KVKK &amp; Hesap Silme</a>
+          <a href="#iletisim">9. İletişim</a>
+          <a href="#en-summary">English Summary</a>
+        </div>
+      </nav>
+
+      <h2 id="kapsam">1. Veri Sorumlusu ve Kapsam</h2>
+      <p>Bu Gizlilik Politikası ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (<strong>KVKK</strong>) Aydınlatma Metni, <strong>Keser Studio</strong> tarafından geliştirilen <strong>ODAKLY</strong> mobil uygulaması (<code>app.odakly.mobile</code>) kapsamında sunulan tüm hizmetleri kapsar: odaklanma sayacı ve kronometre, çalışma programı, müfredat takibi, deneme analizi, bilgi kartları, çevrimdışı Odi çalışma asistanı, cihaz içi PDF çalışma masası, isteğe bağlı canlı hava durumu rozeti, çalışma grupları/canlı masa/düello ve Türkiye İlk 300 Ligi.</p>
+      <p>Uygulamayı kullanarak ve ilk açılışta yer alan yaş doğrulama / kullanım şartları onayını tamamlayarak bu politikada açıklanan veri işleme esasları hakkında bilgilendirilmiş olursunuz.</p>
+
+      <h2 id="veriler">2. Toplanan Veriler ve İşlenme Amaçları</h2>
+
+      <h3>2.1. Hesap ve Profil Bilgileri</h3>
+      <ul>
+        <li><strong>Toplanan Veriler:</strong> Ad, soyad veya görünen ad, e-posta adresi, kimlik doğrulama sağlayıcısı (Google ile Giriş veya E-posta/Şifre), eğitim düzeyi, sınav hedefi (YKS/TYT/AYT, LGS, KPSS, YDT vb.), isteğe bağlı okul/bölüm bilgisi ve profil fotoğrafı/avatarı.</li>
+        <li><strong>İşlenme Amacı:</strong> Güvenli hesap oluşturma, oturum yönetimi, cihazlar arası bulut yedekleme ve kişiselleştirilmiş sınav hazırlık deneyimi sunma.</li>
+      </ul>
+
+      <h3>2.2. Yaş Doğrulama ve Kullanım Şartları Onayı</h3>
+      <ul>
+        <li><strong>Toplanan Veriler:</strong> İlk kurulumda beyan edilen doğum yılı (<code>birthYear</code>), kullanım şartları onay durumu (<code>termsAccepted</code>) ve onay zamanı (<code>termsAcceptedAt</code>).</li>
+        <li><strong>İşlenme Amacı:</strong> Yaşa uygun içerik ve reklam deneyimi sunmak; özellikle 13 yaş altı ve reşit olmayan kullanıcılar için kişiselleştirilmemiş, çocuk güvenliğine uygun reklam ayarlarını otomatik etkinleştirmek.</li>
+      </ul>
+
+      <h3>2.3. Çalışma, Müfredat, Deneme ve Arayüz Tercihleri</h3>
+      <ul>
+        <li><strong>Toplanan Veriler:</strong> Odak oturumu süreleri, ders/konu tercihleri, tamamlanan müfredat konuları (<code>completedLessonIds</code>), haftalık çalışma planı görevleri, deneme sınavı net/doğru/yanlış/boş istatistikleri, çözüm süreleri, yanlış defteri kayıtları, XP/başarı rozetleri, ana sayfa bölüm sıralaması ve gizlenen bölümler (<code>homeSectionOrder</code>, <code>hiddenHomeSections</code>), tema ve canlı hava durumu efekti tercihi (<code>weatherEffectsEnabled</code>).</li>
+        <li><strong>İşlenme Amacı:</strong> Kişisel gelişim grafiklerini ve haftalık çalışma karnesini oluşturmak, hata analizleri sunmak, çalışma serilerini korumak ve ana sayfa düzeninizi cihazlarınız arasında senkronize etmek.</li>
+      </ul>
+
+      <h3>2.4. Çalışma Grupları, Canlı Masa ve Türkiye İlk 300 Ligi</h3>
+      <ul>
+        <li><strong>Toplanan Veriler:</strong> Görünen adınız, profil renginiz/avatarınız, seçili unvanınız, rütbeniz, XP puanınız, anlık çalışma durumunuz (çalışıyor/mola/beklemede), grup sohbetinde kendi isteğinizle paylaştığınız mesajlar, emoji tepkileri ile güvenlik amaçlı mesaj bildirme/kullanıcı engelleme kayıtları.</li>
+        <li><strong>İşlenme Amacı:</strong> Arkadaşlarınızla çalışma grupları kurabilmeniz, canlı çalışma masası ve hızlı düello özelliklerini kullanabilmeniz, adil sıralama listelerinin oluşturulması ve güvenli topluluk ortamının korunması.</li>
+      </ul>
+
+      <h3>2.5. Çevrimdışı Odi Asistanı ve Ortam Sesleri</h3>
+      <ul>
+        <li><strong>Gizlilik Garantisi:</strong> Odi çalışma asistanı (sohbet, matematik hesaplamaları ve konu özet kartları) ile odaklanma ortam sesleri <strong>%100 cihazınızda çevrimdışı olarak çalışır</strong>. Odi'ye yazdığınız mesajlar herhangi bir harici yapay zekâ servisine veya uzak sunucuya iletilmez.</li>
+      </ul>
+
+      <h3>2.6. Cihaz İçi PDF Çalışma Masası Verileri</h3>
+      <ul>
+        <li><strong>Erişim Kapsamı:</strong> Android Sistem Dosya Seçicisi (Storage Access Framework) aracılığıyla yalnızca sizin seçtiğiniz PDF dosyalarına erişilir.</li>
+        <li><strong>Gizlilik Garantisi:</strong> Açtığınız PDF dosyaları, sayfa üzerine yaptığınız kalem/fosforlu çizimler, yapışkan notlar ve optik form işaretlemeleri <strong>yalnızca cihazınızda yerel olarak saklanır</strong> ve hiçbir sunucuya yüklenmez.</li>
+      </ul>
+
+      <h3>2.7. İsteğe Bağlı IP Tabanlı Canlı Hava Durumu Özelliği</h3>
+      <div class="pill-grid">
+        <div class="pill-box">
+          <strong>GPS İzni Yoktur</strong>
+          ODAKLY, hassas GPS veya arka plan konum izni (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) talep etmez.
+        </div>
+        <div class="pill-box">
+          <strong>Yalnızca Yaklaşık IP Bilgisi</strong>
+          Hava durumu rozeti ve ortam animasyonu için IP adresinizden yaklaşık şehir ve koordinat bilgisi HTTPS ile alınır; sunucularımızda saklanmaz.
+        </div>
+        <div class="pill-box">
+          <strong>45 Dakika RAM Önbellek &amp; Kontrol</strong>
+          Yanıt yalnızca cihaz belleğinde (RAM) en fazla 45 dakika tutulur. <strong>Profil → Ayarlar → Canlı hava durumu efekti</strong> seçeneğinden anında kapatabilirsiniz.
+        </div>
+      </div>
+
+      <h3>2.8. Uygulama İzinleri</h3>
+      <ul>
+        <li><strong>Bildirim İzni (<code>POST_NOTIFICATIONS</code>):</strong> Yalnızca onayınızla günlük çalışma hatırlatıcıları göndermek için yerel cihaz bildirimi olarak kullanılır.</li>
+        <li><strong>Ön Plan Hizmeti (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong> Yalnızca başlattığınız aktif odak sayacını/kronometreyi uygulama arka plandayken kesintisiz sürdürmek ve bildirim çubuğunda canlı göstermek için kullanılır.</li>
+        <li><strong>İnternet ve Ağ Durumu:</strong> Hesap girişi, bulut yedekleme, canlı gruplar, isteğe bağlı hava durumu rozeti ve isteğe bağlı ödüllü reklamlar için kullanılır.</li>
+        <li><strong>Toplanmayan İzinler:</strong> ODAKLY; GPS/arka plan konum, kamera, mikrofon kaydı, kişi rehberi veya SMS verisi <strong>toplamaz</strong>.</li>
+      </ul>
+
+      <h2 id="tablo">3. Veri Güvenliği ve Paylaşım Özeti</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Veri Kategorisi</th>
+              <th>Nerede Saklanır?</th>
+              <th>Güvenlik Önlemi</th>
+              <th>Üçüncü Tarafla Paylaşım</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Kimlik, E-posta &amp; Doğum Yılı</td>
+              <td>Google Firebase Auth &amp; RTDB</td>
+              <td>TLS/HTTPS şifreli aktarım</td>
+              <td>Satılmaz; kimlik ve yaş güvenliği için kullanılır</td>
+            </tr>
+            <tr>
+              <td>Çalışma, Müfredat &amp; Düzen Tercihleri</td>
+              <td>Cihaz + Firebase RTDB</td>
+              <td><code>auth.uid</code> bazlı erişim kuralları</td>
+              <td>Yok (yalnızca kendi hesabınız)</td>
+            </tr>
+            <tr>
+              <td>Grup Mesajları &amp; İlk 300 Ligi</td>
+              <td>Firebase RTDB</td>
+              <td>Yetkili üye doğrulamalı kurallar</td>
+              <td>Diğer üyelere görünen ad, rütbe, XP</td>
+            </tr>
+            <tr>
+              <td>PDF Dosyaları, Çizimler &amp; Odi Sohbeti</td>
+              <td>Yalnızca Cihaz İçi</td>
+              <td>Yerel uygulama depolaması</td>
+              <td>Yok; sunucuya gönderilmez</td>
+            </tr>
+            <tr>
+              <td>Yaklaşık Hava Durumu Verisi</td>
+              <td>Yalnızca Geçici Bellek (RAM, 45 dk)</td>
+              <td>HTTPS; kalıcı kayıt yok</td>
+              <td>Yalnızca anlık istek için GeoJS &amp; Open-Meteo</td>
+            </tr>
+            <tr>
+              <td>Ödüllü Reklam Etkileşimi</td>
+              <td>Google AdMob SDK</td>
+              <td>TLS/HTTPS &amp; yaşa göre kısıtlama</td>
+              <td>Yalnızca AdMob reklam sunumu</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="ucuncu-taraf">4. Üçüncü Taraf Hizmet Sağlayıcılar</h2>
+      <p>ODAKLY, temel altyapı, isteğe bağlı hava durumu efekti ve isteğe bağlı ödüllü reklamlar için yalnızca aşağıdaki hizmetleri kullanır:</p>
+      <ul>
+        <li><strong>Google Firebase (Authentication &amp; Realtime Database):</strong> Güvenli giriş, bulut senkronizasyonu ve canlı grup altyapısı için (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Gizlilik Politikası</a>).</li>
+        <li><strong>Google AdMob:</strong> Mağaza bölümünde yalnızca kullanıcının kendi isteğiyle başlattığı ödüllü reklamlar için (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a>).</li>
+        <li><strong>GeoJS:</strong> Canlı hava durumu özelliği açıkken IP adresinden yaklaşık şehir ve koordinat belirlemek için (<a href="https://www.geojs.io/privacy/" target="_blank" rel="noopener noreferrer">GeoJS Gizlilik Politikası</a>).</li>
+        <li><strong>Open-Meteo:</strong> Yaklaşık koordinatlar üzerinden güncel sıcaklık, hava durumu kodu ve gündüz/gece bilgisi almak için (<a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo Kullanım ve Gizlilik Koşulları</a>).</li>
+      </ul>
+
+      <h2 id="moderasyon">5. İçerik Moderasyonu ve Topluluk Güvenliği</h2>
+      <p>Çalışma grupları ve sohbet alanlarında güvenli bir öğrenci topluluğu oluşturmak için aşağıdaki önlemler uygulanır:</p>
+      <ul>
+        <li><strong>Otomatik İçerik Filtresi:</strong> Uygunsuz ve hakaret içerikli mesajlara karşı istemci tarafı filtreleme çalışır.</li>
+        <li><strong>Kullanıcı Kontrolleri:</strong> Grup sohbetindeki bir mesaja uzun basarak veya çift dokunarak tepki verebilir, mesajı <strong>bildirebilir</strong> veya rahatsız edici kullanıcıları <strong>engelleyebilirsiniz</strong>.</li>
+        <li><strong>Yönetici ve Kurucu Yetkileri:</strong> Grup kurucuları ve uygulama yöneticileri topluluk kurallarını ihlal eden mesajları kaldırabilir ve gerekli durumlarda üyelik kısıtlaması uygulayabilir.</li>
+      </ul>
+
+      <h2 id="cocuk">6. Çocukların ve Öğrencilerin Gizliliği</h2>
+      <p>ODAKLY, farklı yaş gruplarından öğrencilere hitap eden eğitim amaçlı bir uygulamadır ve Google Play Aile/Çocuk Güvenliği ilkeleri, COPPA ile GDPR çerçevesine uyumlu şekilde yapılandırılmıştır:</p>
+      <ul>
+        <li>İlk girişte gösterilen <strong>yaş doğrulama ekranı</strong> ile beyan edilen doğum yılı esas alınarak reklam yapılandırması otomatik ayarlanır.</li>
+        <li>13 yaş altındaki kullanıcılar için çocuklara yönelik reklam etiketi (<code>TagForChildDirectedTreatment</code>), reşit olmayan kullanıcılar için rıza yaşı altı etiketi (<code>TagForUnderAgeOfConsent</code>), içerik derecelendirme sınırı (<code>maxAdContentRating</code>) ve <strong>kişiselleştirilmemiş reklam</strong> modu uygulanır.</li>
+        <li>13 yaşın altındaki kullanıcıların uygulamayı ebeveyn veya yasal vasi gözetiminde kullanması önerilir. Bir çocuğa ait kişisel verilerin veli onayı olmaksızın işlendiğini düşünüyorsanız aşağıdaki iletişim kanallarından verilerin derhal silinmesini talep edebilirsiniz.</li>
+      </ul>
+
+      <h2 id="aktarim">7. Veri Saklama Süresi, Güvenlik ve Uluslararası Veri Aktarımı</h2>
+      <p>Kişisel verileriniz hesabınız aktif olduğu sürece veya ilgili yasal yükümlülüklerin gerektirdiği süre boyunca saklanır. Tüm ağ iletişimi endüstri standardı <strong>HTTPS/TLS</strong> protokolü ile şifrelenir; Firebase Realtime Database erişimleri kullanıcı kimliğine (<code>auth.uid</code>) bağlı sunucu tarafı güvenlik kurallarıyla sınırlandırılır.</p>
+      <p>Hizmetin teknik altyapısını sağlayan Google Firebase ve Google AdMob hizmetleri kapsamında verileriniz, ilgili sağlayıcıların güvenlik ve veri koruma taahhütleri çerçevesinde Türkiye dışındaki sunucularda (KVKK madde 9 kapsamında) işlenebilir. GeoJS ve Open-Meteo istekleri kalıcı kullanıcı profiliyle ilişkilendirilmez.</p>
+
+      <h2 id="hesap-silme">8. KVKK Haklarınız ve Hesap / Veri Silme</h2>
+      <p>6698 sayılı KVKK madde 11 ve Google Play Veri Güvenliği politikaları kapsamında; verilerinizin işlenip işlenmediğini öğrenme, işlenme amacını sorgulama, eksik veya yanlış işlenen verilerin düzeltilmesini isteme ve kişisel verilerinizin silinmesini veya yok edilmesini talep etme haklarına sahipsiniz.</p>
+      <div class="warn-note">
+        <strong>Uygulama İçinden Anında Silme:</strong> Dilediğiniz zaman <strong>Profil → Ayarlar → Gizlilik ve hesap → Hesabımı ve verilerimi sil</strong> adımlarını izleyerek hesabınızı, bulut yedeklerinizi, grup üyeliklerinizi ve cihaz içi verilerinizi tek seferde kalıcı olarak silebilirsiniz.
+      </div>
+      <p><strong>Uygulama Dışı Veri Silme Talebi:</strong> Uygulamaya erişiminiz yoksa <strong>Profil → Yardım ve Destek</strong> kanalı üzerinden veya kayıtlı hesap bilgilerinizle geliştiriciye ulaşarak hesap silme talebi oluşturabilirsiniz. Talebiniz kimlik doğrulaması sonrası en geç <strong>7 gün</strong> içinde işleme alınır ve tüm ilişkili veriler kalıcı olarak kaldırılır.</p>
+
+      <h2 id="iletisim">9. Politika Değişiklikleri ve İletişim</h2>
+      <p>Bu gizlilik politikası uygulama özelliklerindeki veya mevzuattaki değişikliklere bağlı olarak güncellenebilir; güncel sürüm ve yürürlük tarihi her zaman bu sayfada yayımlanır.</p>
+      <p>Sorularınız, geri bildirimleriniz veya KVKK kapsamındaki veri talepleriniz için geliştirici <strong>Keser Studio</strong> ile uygulama içerisindeki <strong>Profil → Yardım ve Destek</strong> ekranından doğrudan iletişime geçebilirsiniz.</p>
+
+      <section class="en-box" id="en-summary">
+        <h2>English Summary (Google Play Reviewers &amp; International Users)</h2>
+        <p><strong>ODAKLY</strong> (<code>app.odakly.mobile</code>), developed by <strong>Keser Studio</strong>, is an educational exam-preparation app. We <strong>never sell</strong> personal data.</p>
+        <ul>
+          <li><strong>Account &amp; Sync Data:</strong> Name/display name, email, exam track, study progress, curriculum completions, mock exam stats, home layout preferences, and group chat messages are stored securely via <strong>Google Firebase</strong> (Authentication &amp; Realtime Database) with TLS/HTTPS and <code>auth.uid</code>-based security rules.</li>
+          <li><strong>On-Device Privacy:</strong> PDF files, annotations, optical form markings, ambient focus sounds, and the <strong>Odi</strong> study assistant operate <strong>100% locally on-device</strong> and are never uploaded to external AI APIs or servers.</li>
+          <li><strong>No GPS Location (Optional IP Weather):</strong> ODAKLY does not request GPS/location permissions. If enabled, the weather badge fetches approximate city/coordinates from your IP via <strong>GeoJS</strong> and weather codes via <strong>Open-Meteo</strong> over HTTPS, cached in RAM for up to 45 minutes only and never stored on our servers. Users can disable it anytime at <em>Profile → Settings → Live weather effect</em>.</li>
+          <li><strong>Age Gate &amp; AdMob:</strong> An initial birth-year gate configures <strong>Google AdMob</strong> rewarded ads with child-directed / under-age-of-consent flags, content rating limits, and non-personalized ads for minors.</li>
+          <li><strong>Permissions &amp; Moderation:</strong> Uses <code>POST_NOTIFICATIONS</code> (optional study reminders) and <code>FOREGROUND_SERVICE_SPECIAL_USE</code> (active user-started focus timer). Group chats include profanity filtering, double-tap/long-press reporting, blocking, and moderation controls.</li>
+          <li><strong>Account &amp; Data Deletion:</strong> Users can permanently delete their account and all associated cloud/local data immediately inside the app at <strong>Profile → Settings → Privacy &amp; Account → Delete my account and data</strong> (anchor: <code>#hesap-silme</code>), or request deletion via in-app <strong>Help &amp; Support</strong> (processed within 7 days).</li>
+        </ul>
+      </section>
+
+      <div class="footer">
+        © 2026 Keser Studio · ODAKLY (<code>app.odakly.mobile</code>) · Tüm Hakları Saklıdır
+      </div>
+    </div>
+  </main>
+</body>
+</html>

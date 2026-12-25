@@ -240,7 +240,7 @@
       <div class="badge">ODAKLY · Resmi Gizlilik Politikası</div>
       <h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
       <div class="hero-meta">
-        <span><strong>Son güncelleme:</strong> 22 Aralık 2026</span>
+        <span><strong>Son güncelleme:</strong> 26 Aralık 2026 · Sürüm 1.0.1</span>
         <span><strong>Geliştirici:</strong> Keser Studio</span>
         <span><strong>Paket Kimliği:</strong> app.odakly.mobile</span>
       </div>
@@ -250,7 +250,7 @@
   <main class="wrap">
     <div class="card">
       <div class="callout">
-        <strong>Özetle:</strong> ODAKLY, öğrencilerin çalışma düzenini ve sınav hazırlığını güvenli şekilde desteklemek için geliştirilmiştir. Kişisel verileriniz <strong>asla satılmaz</strong>; PDF dosyalarınız, çizimleriniz ve Odi asistan sohbetleriniz cihazınızda kalır; konum izni (GPS) istenmez; hesabınızı ve bulut verilerinizi dilediğiniz an uygulama içinden tek adımda kalıcı olarak silebilirsiniz.
+        <strong>Özetle:</strong> ODAKLY, öğrencilerin çalışma düzenini ve sınav hazırlığını güvenli şekilde desteklemek için geliştirilmiştir. Kişisel verileriniz <strong>asla satılmaz</strong>; PDF dosyalarınız, çizimleriniz ve Odi asistan sohbetleriniz cihazınızda kalır; hassas GPS veya arka plan konum izni istenmez (yalnızca isteğe bağlı ön plan yaklaşık konum izni kullanılır); hesabınızı ve bulut verilerinizi dilediğiniz an uygulama içinden tek adımda kalıcı olarak silebilirsiniz.
       </div>
 
       <nav class="toc" aria-label="İçindekiler">
@@ -310,15 +310,15 @@
         <li><strong>Gizlilik Garantisi:</strong> Açtığınız PDF dosyaları, sayfa üzerine yaptığınız kalem/fosforlu çizimler, yapışkan notlar ve optik form işaretlemeleri <strong>yalnızca cihazınızda yerel olarak saklanır</strong> ve hiçbir sunucuya yüklenmez.</li>
       </ul>
 
-      <h3>2.7. İsteğe Bağlı IP Tabanlı Canlı Hava Durumu Özelliği</h3>
+      <h3>2.7. İsteğe Bağlı Yaklaşık Konum ve Canlı Hava Durumu Özelliği</h3>
       <div class="pill-grid">
         <div class="pill-box">
-          <strong>GPS İzni Yoktur</strong>
-          ODAKLY, hassas GPS veya arka plan konum izni (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) talep etmez.
+          <strong>Yalnızca Ön Plan Yaklaşık Konum</strong>
+          Onayınızla <code>ACCESS_COARSE_LOCATION</code> (yaklaşık konum) izni kullanılır. Hassas GPS (<code>ACCESS_FINE_LOCATION</code>) ve arka plan konumu <strong>istenmez</strong>.
         </div>
         <div class="pill-box">
-          <strong>Yalnızca Yaklaşık IP Bilgisi</strong>
-          Hava durumu rozeti ve ortam animasyonu için IP adresinizden yaklaşık şehir ve koordinat bilgisi HTTPS ile alınır; sunucularımızda saklanmaz.
+          <strong>İlçe/Şehir &amp; IP Yedeği</strong>
+          İzin verilirse yaklaşık ilçe/şehir adı OpenStreetMap Nominatim üzerinden, detaylı hava verisi Open-Meteo üzerinden HTTPS ile alınır; izin verilmezse IP tahmini (GeoJS) kullanılır. Konum sunucularımızda saklanmaz.
         </div>
         <div class="pill-box">
           <strong>45 Dakika RAM Önbellek &amp; Kontrol</strong>
@@ -331,7 +331,8 @@
         <li><strong>Bildirim İzni (<code>POST_NOTIFICATIONS</code>):</strong> Yalnızca onayınızla günlük çalışma hatırlatıcıları göndermek için yerel cihaz bildirimi olarak kullanılır.</li>
         <li><strong>Ön Plan Hizmeti (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>):</strong> Yalnızca başlattığınız aktif odak sayacını/kronometreyi uygulama arka plandayken kesintisiz sürdürmek ve bildirim çubuğunda canlı göstermek için kullanılır.</li>
         <li><strong>İnternet ve Ağ Durumu:</strong> Hesap girişi, bulut yedekleme, canlı gruplar, isteğe bağlı hava durumu rozeti ve isteğe bağlı ödüllü reklamlar için kullanılır.</li>
-        <li><strong>Toplanmayan İzinler:</strong> ODAKLY; GPS/arka plan konum, kamera, mikrofon kaydı, kişi rehberi veya SMS verisi <strong>toplamaz</strong>.</li>
+        <li><strong>Yaklaşık Konum İzni (<code>ACCESS_COARSE_LOCATION</code>):</strong> Yalnızca kullanıcı onayladığında ve uygulama açıkken canlı hava durumu rozeti ve detay kartı için yaklaşık ilçe/şehir konumunu almak amacıyla kullanılır; sunucularımızda saklanmaz.</li>
+        <li><strong>Toplanmayan İzinler:</strong> ODAKLY; hassas GPS (<code>ACCESS_FINE_LOCATION</code>), arka plan konumu, kamera, mikrofon kaydı, kişi rehberi veya SMS verisi <strong>toplamaz</strong>.</li>
       </ul>
 
       <h2 id="tablo">3. Veri Güvenliği ve Paylaşım Özeti</h2>
@@ -374,7 +375,7 @@
               <td>Yaklaşık Hava Durumu Verisi</td>
               <td>Yalnızca Geçici Bellek (RAM, 45 dk)</td>
               <td>HTTPS; kalıcı kayıt yok</td>
-              <td>Yalnızca anlık istek için GeoJS &amp; Open-Meteo</td>
+              <td>Yalnızca anlık istek için OpenStreetMap Nominatim, GeoJS &amp; Open-Meteo</td>
             </tr>
             <tr>
               <td>Ödüllü Reklam Etkileşimi</td>
@@ -392,7 +393,8 @@
         <li><strong>Google Firebase (Authentication &amp; Realtime Database):</strong> Güvenli giriş, bulut senkronizasyonu ve canlı grup altyapısı için (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Gizlilik Politikası</a>).</li>
         <li><strong>Google AdMob:</strong> Mağaza bölümünde yalnızca kullanıcının kendi isteğiyle başlattığı ödüllü reklamlar için (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a>).</li>
         <li><strong>GeoJS:</strong> Canlı hava durumu özelliği açıkken IP adresinden yaklaşık şehir ve koordinat belirlemek için (<a href="https://www.geojs.io/privacy/" target="_blank" rel="noopener noreferrer">GeoJS Gizlilik Politikası</a>).</li>
-        <li><strong>Open-Meteo:</strong> Yaklaşık koordinatlar üzerinden güncel sıcaklık, hava durumu kodu ve gündüz/gece bilgisi almak için (<a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo Kullanım ve Gizlilik Koşulları</a>).</li>
+        <li><strong>Open-Meteo:</strong> Yaklaşık koordinatlar üzerinden güncel sıcaklık, hissedilen sıcaklık, nem, rüzgâr, günlük alt/üst sıcaklık ve hava kodu almak için (<a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer">Open-Meteo Kullanım ve Gizlilik Koşulları</a>).</li>
+        <li><strong>OpenStreetMap Nominatim:</strong> Yaklaşık koordinatı ilçe/şehir adına dönüştürmek (ters coğrafi kodlama) için (<a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap Gizlilik Politikası</a>).</li>
       </ul>
 
       <h2 id="moderasyon">5. İçerik Moderasyonu ve Topluluk Güvenliği</h2>
@@ -418,7 +420,7 @@
       <h2 id="hesap-silme">8. KVKK Haklarınız ve Hesap / Veri Silme</h2>
       <p>6698 sayılı KVKK madde 11 ve Google Play Veri Güvenliği politikaları kapsamında; verilerinizin işlenip işlenmediğini öğrenme, işlenme amacını sorgulama, eksik veya yanlış işlenen verilerin düzeltilmesini isteme ve kişisel verilerinizin silinmesini veya yok edilmesini talep etme haklarına sahipsiniz.</p>
       <div class="warn-note">
-        <strong>Uygulama İçinden Anında Silme:</strong> Dilediğiniz zaman <strong>Profil → Ayarlar → Gizlilik ve hesap → Hesabımı ve verilerimi sil</strong> adımlarını izleyerek hesabınızı, bulut yedeklerinizi, grup üyeliklerinizi ve cihaz içi verilerinizi tek seferde kalıcı olarak silebilirsiniz.
+        <strong>Uygulama İçinden Hesap Silme (15 Günlük Kurtarma Süresi):</strong> Dilediğiniz zaman <strong>Profil → Ayarlar → Gizlilik ve hesap → Hesabımı ve verilerimi sil</strong> adımlarını izleyebilirsiniz. İsteğe bağlı çıkış anketi geri bildiriminiz (neden &amp; öneriniz) yalnızca hizmet kalitesini iyileştirmek için destek sistemine kaydedilir. Hesabınız <strong>15 gün</strong> süreyle dondurulur; bu süre içinde tekrar giriş yaparak silme işlemini iptal edebilir ve tüm verilerinizi geri alabilirsiniz. 15. günün sonunda tüm verileriniz kalıcı olarak silinir.
       </div>
       <p><strong>Uygulama Dışı Veri Silme Talebi:</strong> Uygulamaya erişiminiz yoksa <strong>Profil → Yardım ve Destek</strong> kanalı üzerinden veya kayıtlı hesap bilgilerinizle geliştiriciye ulaşarak hesap silme talebi oluşturabilirsiniz. Talebiniz kimlik doğrulaması sonrası en geç <strong>7 gün</strong> içinde işleme alınır ve tüm ilişkili veriler kalıcı olarak kaldırılır.</p>
 
@@ -432,10 +434,10 @@
         <ul>
           <li><strong>Account &amp; Sync Data:</strong> Name/display name, email, exam track, study progress, curriculum completions, mock exam stats, home layout preferences, and group chat messages are stored securely via <strong>Google Firebase</strong> (Authentication &amp; Realtime Database) with TLS/HTTPS and <code>auth.uid</code>-based security rules.</li>
           <li><strong>On-Device Privacy:</strong> PDF files, annotations, optical form markings, ambient focus sounds, and the <strong>Odi</strong> study assistant operate <strong>100% locally on-device</strong> and are never uploaded to external AI APIs or servers.</li>
-          <li><strong>No GPS Location (Optional IP Weather):</strong> ODAKLY does not request GPS/location permissions. If enabled, the weather badge fetches approximate city/coordinates from your IP via <strong>GeoJS</strong> and weather codes via <strong>Open-Meteo</strong> over HTTPS, cached in RAM for up to 45 minutes only and never stored on our servers. Users can disable it anytime at <em>Profile → Settings → Live weather effect</em>.</li>
+          <li><strong>Optional Approximate Location (Weather Only):</strong> ODAKLY may request foreground-only approximate location (<code>ACCESS_COARSE_LOCATION</code>) to show local weather details (temperature, feels-like, humidity, wind, daily range) via <strong>Open-Meteo</strong> and district/city name via <strong>OpenStreetMap Nominatim</strong> over HTTPS. Fine GPS and background location are never requested. If permission is denied, an IP-based fallback (<strong>GeoJS</strong>) is used. Coordinates are cached in RAM for up to 45 minutes only and are never stored on our servers.</li>
           <li><strong>Age Gate &amp; AdMob:</strong> An initial birth-year gate configures <strong>Google AdMob</strong> rewarded ads with child-directed / under-age-of-consent flags, content rating limits, and non-personalized ads for minors.</li>
           <li><strong>Permissions &amp; Moderation:</strong> Uses <code>POST_NOTIFICATIONS</code> (optional study reminders) and <code>FOREGROUND_SERVICE_SPECIAL_USE</code> (active user-started focus timer). Group chats include profanity filtering, double-tap/long-press reporting, blocking, and moderation controls.</li>
-          <li><strong>Account &amp; Data Deletion:</strong> Users can permanently delete their account and all associated cloud/local data immediately inside the app at <strong>Profile → Settings → Privacy &amp; Account → Delete my account and data</strong> (anchor: <code>#hesap-silme</code>), or request deletion via in-app <strong>Help &amp; Support</strong> (processed within 7 days).</li>
+          <li><strong>Account &amp; Data Deletion (15-Day Grace Period):</strong> Users can initiate account deletion inside the app at <strong>Profile → Settings → Privacy &amp; Account → Delete my account and data</strong> (anchor: <code>#hesap-silme</code>). An optional exit survey reason/feedback may be saved to our support inbox solely to improve the app. Accounts enter a <strong>15-day recovery grace period</strong> during which signing back in cancels deletion and restores all data; after 15 days all local and associated data is permanently purged. Users can also request deletion via in-app <strong>Help &amp; Support</strong> (live two-way Firebase support tickets).</li>
         </ul>
       </section>
 
